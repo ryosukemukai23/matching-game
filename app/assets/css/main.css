@@ -1,0 +1,161 @@
+html,
+body,
+#__nuxt {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: #f0f0f0;
+  text-align: center;
+  overflow: hidden;
+}
+
+.app {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 10%;
+  height: 100dvh;
+}
+
+/* board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  align-content: start;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.board::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .board {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+/* `.board .card` outranks the button styles of 98.css */
+.board .card {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  cursor: pointer;
+}
+
+.board .card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.board .card {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.board .card:focus,
+.board .card:active {
+  outline: none;
+  box-shadow: none;
+}
+
+.board .card:focus-visible {
+  outline: 3px solid #00d5ff;
+  outline-offset: -3px;
+}
+
+.board .card.hidden {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .board .card.flipped img {
+    animation: flip 0.2s ease-out;
+  }
+}
+
+@keyframes flip {
+  from {
+    transform: scaleX(0.2);
+  }
+}
+
+/* controls */
+.controls {
+  display: flex;
+  background-color: #f0f0f0;
+}
+
+.controls > * {
+  display: flex;
+  flex: 1 1 20%;
+  align-items: center;
+  justify-content: center;
+  font-size: larger;
+  font-weight: bold;
+}
+
+.controls button {
+  height: 100%;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.controls .pause {
+  background-color: #000;
+  color: #fff;
+}
+
+.controls .giveup {
+  background-color: rgb(37, 37, 37);
+  color: red;
+}
+
+.controls .status,
+.controls .mistakes,
+.controls .time {
+  background-color: #6d6d6d;
+  color: #fff;
+}
+
+.controls .status.match {
+  color: #44ff00;
+}
+
+.controls .status.miss {
+  color: #00d5ff;
+}
+
+/* result */
+.result {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 10;
+  transform: translate(-50%, -50%);
+  padding: 50px;
+  background-color: #6d6d6d;
+  color: #fff;
+  font-size: larger;
+  font-weight: bold;
+}
+
+.result p {
+  margin: 0 0 5px;
+}
+
+.result button {
+  margin-top: 10px;
+  cursor: pointer;
+}
